@@ -633,6 +633,18 @@ nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:1rem 2rem;display:f
 .timeline-desc{color:var(--text2);font-size:.88rem;line-height:1.7;margin-bottom:.8rem;}
 .timeline-skills{display:flex;gap:.4rem;flex-wrap:wrap;}
 .tskill{font-family:var(--font-mono);font-size:.65rem;color:var(--text2);background:rgba(255,255,255,.04);border:1px solid var(--glass-border);border-radius:4px;padding:.15rem .4rem;}
+/* Current job: a pulsing dot, a "Current" badge and a faint tinted card */
+.timeline-dot.current{background:var(--accent2);box-shadow:0 0 0 0 rgba(0,212,255,.5);animation:nowPulse 2.4s ease-out infinite;}
+@keyframes nowPulse{0%{box-shadow:0 0 0 0 rgba(0,212,255,.5);}70%{box-shadow:0 0 0 10px rgba(0,212,255,0);}100%{box-shadow:0 0 0 0 rgba(0,212,255,0);}}
+@media (prefers-reduced-motion:reduce){.timeline-dot.current{animation:none;}}
+.timeline-card-current{background:linear-gradient(135deg,rgba(0,212,255,.05),rgba(108,99,255,.05));border-color:rgba(0,212,255,.25);}
+.now-badge{display:inline-block;vertical-align:middle;margin-left:.4rem;font-family:var(--font-mono);font-size:.6rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--accent2);border:1px solid rgba(0,212,255,.35);border-radius:100px;padding:.1rem .5rem;}
+.timeline-org-link{color:var(--accent2);}
+.timeline-org-link:hover{text-decoration:underline;}
+.timeline-points{list-style:none;margin:0 0 1rem;padding:0;display:flex;flex-direction:column;gap:.45rem;}
+.timeline-points li{position:relative;padding-left:1.1rem;color:var(--text2);font-size:.86rem;line-height:1.65;}
+.timeline-points li::before{content:'';position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));}
+.timeline-points strong{color:var(--text);font-weight:500;}
 
 /* ─── CODING STATS ─── */
 #coding{border-top:1px solid var(--glass-border);}
@@ -1106,8 +1118,42 @@ body:not(.custom-cursor) button{cursor:pointer !important;}
 
   <div class="projects-grid reveal reveal-delay-3">
 
-    <!-- Featured: QuakeShield -->
+    <!-- Featured: Yomi — the product I work on as a Software Engineer -->
     <div class="project-card featured">
+      <div class="project-img" style="background:#000;">
+        <img src="images/yomi-1.jpg" alt="Yomi AI agent home screen: hey, it's yomi, with plan my day, check my inbox, set a reminder and surprise me" style="width:100%;height:100%;object-fit:cover;"/>
+        <div class="project-overlay">
+          <a href="https://getyomi.in" target="_blank" rel="noopener noreferrer" class="project-link-btn" title="Try Yomi">↗</a>
+        </div>
+      </div>
+      <div class="project-body">
+        <div class="project-badge">Live · Featured · Software Engineer at Yomi</div>
+        <div class="project-tags">
+          <span class="project-tag">TypeScript</span>
+          <span class="project-tag">React / Next.js</span>
+          <span class="project-tag">Cloudflare Workers</span>
+          <span class="project-tag">SQL</span>
+          <span class="project-tag">AI Agents</span>
+          <span class="project-tag">Evals</span>
+        </div>
+        <div class="project-name">Yomi — Personal AI Agent</div>
+        <div class="project-desc">Yomi is a personal AI agent people talk to from the web, the Android and iOS app and their chat apps. It plans their day, checks their inbox, sets reminders and works across their mail, calendar and docs, asking before anything irreversible. As a Software Engineer there, I build features end to end: database and API, web dashboard and the agent's own tools.</div>
+        <div class="project-features">
+          <span class="feature-pill">Web, Android &amp; iOS</span>
+          <span class="feature-pill">Works in Chat Apps</span>
+          <span class="feature-pill">Mail, Calendar &amp; Docs</span>
+          <span class="feature-pill">Asks Before Acting</span>
+          <span class="feature-pill">Encrypted Chats</span>
+          <span class="feature-pill">Agent Evals</span>
+        </div>
+        <div class="project-footer">
+          <a href="https://getyomi.in" target="_blank" rel="noopener noreferrer" class="project-btn primary">↗ Try Yomi</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- QuakeShield -->
+    <div class="project-card">
       <div class="project-img" style="background:linear-gradient(135deg,rgba(108,99,255,.15),rgba(0,212,255,.1));">
         <img src="images/quakeshield-1.jpg" alt="QuakeShield earthquake damage predictor interface" style="width:100%;height:100%;object-fit:cover;"/>
         <div class="project-overlay">
@@ -1116,7 +1162,7 @@ body:not(.custom-cursor) button{cursor:pointer !important;}
         </div>
       </div>
       <div class="project-body">
-        <div class="project-badge">Live · Featured Project</div>
+        <div class="project-badge">Live Project</div>
         <div class="project-tags">
           <span class="project-tag">Python</span>
           <span class="project-tag">Pandas</span>
@@ -1384,11 +1430,33 @@ body:not(.custom-cursor) button{cursor:pointer !important;}
 
   <div class="timeline reveal reveal-delay-3">
 
+    <!-- Yomi — current work -->
     <div class="timeline-item">
-      <div class="timeline-dot"></div>
-      <div class="timeline-card">
+      <div class="timeline-dot current"></div>
+      <div class="timeline-card timeline-card-current">
         <div class="timeline-header">
-          <div class="timeline-role">Final Year Research Project — Breast Cancer Prediction · Team Lead</div>
+          <div class="timeline-role">Software Engineer · Yomi <span class="now-badge">Current</span></div>
+          <div class="timeline-period">Nov 2026 — Present</div>
+        </div>
+        <div class="timeline-org"><a href="https://getyomi.in" target="_blank" rel="noopener noreferrer" class="timeline-org-link">getyomi.in ↗</a> · Personal AI agent</div>
+        <div class="timeline-desc">Yomi is a personal AI agent people talk to from the web, the Android and iOS app and their chat apps, and it works across their mail, calendar and docs. I build features end to end, from the database and API to the web dashboard and the agent itself.</div>
+        <ul class="timeline-points">
+          <li>Shipped <strong>chat backgrounds</strong>: preset designs or your own photo, readable in light and dark mode, now live for everyone.</li>
+          <li>Rolled out <strong>encrypted chats</strong> to all users, so each person's messages are sealed with their own key.</li>
+          <li>Building a <strong>new feature end to end</strong>, now in team testing: database table and API, web pages, and agent tools to create and run it from chat.</li>
+          <li>Made the <strong>AI agent</strong> look things up itself instead of asking the user, and wrote evaluation cases to keep its behaviour in check.</li>
+        </ul>
+        <div class="timeline-skills">
+          <span class="tskill">TypeScript</span><span class="tskill">React / Next.js</span><span class="tskill">Cloudflare Workers</span><span class="tskill">SQL</span><span class="tskill">AI Agents</span><span class="tskill">Evals</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot current"></div>
+      <div class="timeline-card timeline-card-current">
+        <div class="timeline-header">
+          <div class="timeline-role">Final Year Research Project — Breast Cancer Prediction · Team Lead <span class="now-badge">Current</span></div>
           <div class="timeline-period">2026 — Present</div>
         </div>
         <div class="timeline-org">Netaji Subhash Engineering College · Mentor: Rajkumar Patra</div>
