@@ -137,6 +137,7 @@ section{padding:7.5rem 1.6rem;}
 #nav.scrolled{background:rgba(14,14,22,.78);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 18px 50px -12px rgba(0,0,0,.7);}
 #nav.hide{translate:-50% -140%;}
 #nav:focus-within{translate:-50% 0;}
+#nav.menu-open{background:transparent;border-color:transparent;box-shadow:none;}
 .logo{font-family:var(--display);font-weight:800;font-size:1.25rem;letter-spacing:-.04em;display:flex;align-items:center;gap:.5rem;}
 /* the nav bunny: eyes, head and ears follow the cursor (--ex/--ey run -1..1, set by script) */
 .bunny{width:36px;height:48px;margin:-9px 0 -6px;flex-shrink:0;overflow:visible;--ex:0;--ey:0;filter:drop-shadow(0 4px 8px rgba(0,0,0,.45));}
@@ -166,10 +167,11 @@ section{padding:7.5rem 1.6rem;}
 #burger span:nth-child(1){top:16px;}#burger span:nth-child(2){top:24px;}
 #burger.open span:nth-child(1){top:20px;transform:rotate(45deg);}
 #burger.open span:nth-child(2){top:20px;transform:rotate(-45deg);}
-#menu{position:fixed;inset:0;z-index:1050;background:rgba(7,7,12,.82);-webkit-backdrop-filter:blur(30px);backdrop-filter:blur(30px);display:flex;flex-direction:column;justify-content:center;gap:.4rem;padding:2rem;clip-path:circle(0% at calc(100% - 3rem) 2.6rem);transition:clip-path .7s var(--ease),visibility 0s .7s;visibility:hidden;}
-#menu.open{clip-path:circle(150% at calc(100% - 3rem) 2.6rem);visibility:visible;transition:clip-path .7s var(--ease),visibility 0s 0s;}
-#menu a{font-family:var(--display);font-weight:700;font-size:clamp(2rem,9vw,3.2rem);letter-spacing:-.04em;color:var(--muted);display:flex;align-items:baseline;gap:1rem;opacity:0;translate:0 24px;transition:opacity .5s var(--ease),translate .5s var(--ease),color .2s;}
-#menu.open a{opacity:1;translate:0 0;transition-delay:calc(var(--i)*50ms + 150ms);}
+#menu{position:fixed;inset:0;z-index:1050;background:radial-gradient(90vw 70vw at 0% 0%,rgba(124,92,255,.32),transparent 65%),radial-gradient(80vw 60vw at 100% 100%,rgba(200,255,74,.1),transparent 65%),#07070c;display:flex;flex-direction:column;justify-content:safe center;gap:.4rem;padding:5.5rem 2rem 2rem;opacity:0;will-change:opacity;transition:opacity .25s ease,visibility 0s .25s;visibility:hidden;overflow-y:auto;touch-action:pan-y;overscroll-behavior:contain;}
+#menu.open{opacity:1;visibility:visible;transition:opacity .25s ease,visibility 0s 0s;}
+html.menu-on{overflow:hidden;}
+html.menu-on .aurora i{animation-play-state:paused;}
+#menu a{font-family:var(--display);font-weight:700;font-size:clamp(1.5rem,min(9vw,9vh),3.2rem);letter-spacing:-.04em;color:var(--muted);display:flex;align-items:baseline;gap:1rem;transition:color .2s;}
 #menu a:hover{color:var(--lime);}
 #menu a small{font-family:var(--mono);font-size:.7rem;color:var(--dim);letter-spacing:.1em;font-weight:400;}
 
@@ -204,11 +206,11 @@ section{padding:7.5rem 1.6rem;}
 
 /* 3D profile card */
 .stage{position:relative;display:grid;place-items:center;perspective:1200px;min-height:560px;}
-.orbit{position:absolute;left:50%;top:50%;width:560px;height:560px;margin:-280px 0 0 -280px;border-radius:50%;border:1px dashed rgba(200,255,74,.28);animation:orbit 28s linear infinite;pointer-events:none;}
+.orbit{position:absolute;left:50%;top:50%;width:560px;height:560px;margin:-280px 0 0 -280px;border-radius:50%;border:1px dashed rgba(200,255,74,.28);transform:rotateX(74deg);animation:orbit 28s linear infinite;pointer-events:none;}
 .orbit::before,.orbit::after{content:'';position:absolute;border-radius:50%;}
 .orbit::before{top:-6px;left:50%;width:12px;height:12px;background:var(--lime);box-shadow:0 0 22px var(--lime);}
 .orbit::after{bottom:14%;left:5%;width:7px;height:7px;background:var(--violet);box-shadow:0 0 16px var(--violet);}
-.orbit.o2{width:440px;height:440px;margin:-220px 0 0 -220px;border-color:rgba(167,139,250,.3);animation:orbit2 22s linear infinite reverse;}
+.orbit.o2{width:440px;height:440px;margin:-220px 0 0 -220px;border-color:rgba(167,139,250,.3);transform:rotateX(66deg) rotateY(18deg);animation:orbit2 22s linear infinite reverse;}
 @keyframes orbit{from{transform:rotateX(74deg) rotateZ(0);}to{transform:rotateX(74deg) rotateZ(360deg);}}
 @keyframes orbit2{from{transform:rotateX(66deg) rotateY(18deg) rotateZ(0);}to{transform:rotateX(66deg) rotateY(18deg) rotateZ(360deg);}}
 .float-y{animation:floatY 6s ease-in-out infinite;transform-style:preserve-3d;}
@@ -279,9 +281,9 @@ section{position:relative;}
 .core u:nth-child(4){transform:rotateY(-90deg) translateZ(var(--c));}
 .core u:nth-child(5){transform:rotateX(90deg) translateZ(var(--c));}
 .core u:nth-child(6){transform:rotateX(-90deg) translateZ(var(--c));}
-.cube-ring{position:absolute;inset:-42%;border-radius:50%;border:1px solid rgba(200,255,74,.38);animation:cubeRing 9s linear infinite;}
+.cube-ring{position:absolute;inset:-42%;border-radius:50%;border:1px solid rgba(200,255,74,.38);transform:rotateX(72deg) rotateY(-14deg);animation:cubeRing 9s linear infinite;}
 .cube-ring::before{content:'';position:absolute;top:-4px;left:50%;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--lime);box-shadow:0 0 14px var(--lime);}
-.cube-ring.r2{inset:-26%;border-color:rgba(167,139,250,.4);animation:cubeRing2 13s linear infinite reverse;}
+.cube-ring.r2{inset:-26%;border-color:rgba(167,139,250,.4);transform:rotateX(64deg) rotateY(24deg);animation:cubeRing2 13s linear infinite reverse;}
 .cube-ring.r2::before{background:var(--violet);box-shadow:0 0 14px var(--violet);width:6px;height:6px;}
 .cube-shadow{position:absolute;left:8%;right:8%;top:165%;height:16px;border-radius:50%;background:rgba(0,0,0,.6);filter:blur(10px);animation:cubeShadow 6s ease-in-out infinite;}
 @keyframes cubeSpin{from{transform:rotateX(-20deg) rotateY(0) rotateZ(8deg);}to{transform:rotateX(340deg) rotateY(720deg) rotateZ(8deg);}}
@@ -553,7 +555,10 @@ footer p span{color:var(--lime);}
   section{padding:5.5rem 1.2rem;}
   .nav-links,.nav-cta{display:none;}
   #burger{display:block;}
-  #nav{padding:.45rem .5rem .45rem 1.1rem;}
+  #nav{padding:.45rem .5rem .45rem 1.1rem;background:rgba(14,14,22,.92);-webkit-backdrop-filter:none;backdrop-filter:none;}
+  #nav.scrolled{background:rgba(14,14,22,.94);}
+  #nav.menu-open{background:transparent;}
+  .proj-inner{-webkit-backdrop-filter:none;backdrop-filter:none;}
   #hero{padding-top:7rem;}
   .hero-grid{grid-template-columns:1fr;gap:1rem;}
   .stage{min-height:520px;order:2;}
@@ -665,8 +670,8 @@ footer p span{color:var(--lime);}
     <li><a href="#journey">Journey</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
-  <a href="Anima-Mishra-Resume.pdf" target="_blank" class="nav-cta magnetic">Resume ↗</a>
-  <button id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+  <a href="Anima-Mishra-Resume.pdf" target="_blank" rel="noopener" class="nav-cta magnetic">Resume ↗</a>
+  <button id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
 </nav>
 <div id="menu">
   <a href="#about" style="--i:0"><small>01</small>About</a>
@@ -676,6 +681,7 @@ footer p span{color:var(--lime);}
   <a href="#journey" style="--i:4"><small>05</small>Journey</a>
   <a href="#coding" style="--i:5"><small>06</small>Coding</a>
   <a href="#contact" style="--i:6"><small>07</small>Contact</a>
+  <a href="Anima-Mishra-Resume.pdf" target="_blank" rel="noopener" style="--i:7"><small>08</small>Resume ↗</a>
 </div>
 
 <main>
@@ -695,7 +701,7 @@ footer p span{color:var(--lime);}
       </p>
       <div class="hero-btns" data-reveal style="--i:7">
         <a href="mailto:animamishra151@gmail.com" class="btn btn-lime magnetic">Get In Touch <span class="arr">↗</span></a>
-        <a href="Anima-Mishra-Resume.pdf" target="_blank" class="btn btn-glass magnetic">Download Resume</a>
+        <a href="Anima-Mishra-Resume.pdf" target="_blank" rel="noopener" class="btn btn-glass magnetic">Download Resume</a>
         <a href="#projects" class="btn btn-line">See My Work <span class="arr">↓</span></a>
       </div>
       <div class="socials" data-reveal style="--i:8">
@@ -1260,7 +1266,7 @@ footer p span{color:var(--lime);}
         <h3>📄 Anima Mishra — Full Stack Developer</h3>
         <p>Final Year B.Tech CSE · NSEC Kolkata · Batch 2023–2027 · CGPA 8.13</p>
         <div class="chips"><span>Full Stack</span><span>Java + DSA</span><span>Open to Intern / Jobs</span><span>Kolkata, WB · Remote OK</span></div>
-        <a href="Anima-Mishra-Resume.pdf" target="_blank" class="btn btn-lime magnetic" download>↓ Download Resume (PDF)</a>
+        <a href="Anima-Mishra-Resume.pdf" target="_blank" rel="noopener" class="btn btn-lime magnetic" download>↓ Download Resume (PDF)</a>
       </div>
     </div>
   </div>
@@ -1507,17 +1513,20 @@ function setActive(){
 }
 
 /* ── MOBILE MENU ── */
-const burger=$('#burger'),menu=$('#menu');
+const burger=$('#burger'),menu=$('#menu');let menuFocusT=0;
 function toggleMenu(open){
   const was=menu.classList.contains('open');
   if(open===was)return;
-  burger.classList.toggle('open',open);menu.classList.toggle('open',open);burger.setAttribute('aria-expanded',open);
-  document.documentElement.style.overflow=open?'hidden':'';
-  if(open)setTimeout(()=>$('#menu a').focus({preventScroll:true}),80);else if(menu.contains(document.activeElement))burger.focus({preventScroll:true});
+  burger.classList.toggle('open',open);menu.classList.toggle('open',open);nav.classList.toggle('menu-open',open);document.documentElement.classList.toggle('menu-on',open);burger.setAttribute('aria-expanded',open);
+  clearTimeout(menuFocusT);
+  if(open){menu.scrollTop=0;menuFocusT=setTimeout(()=>$('#menu a').focus({preventScroll:true}),120);}else if(menu.contains(document.activeElement))burger.focus({preventScroll:true});
 }
 addEventListener('resize',()=>{if(innerWidth>980)toggleMenu(false);});
 burger.addEventListener('click',()=>toggleMenu(!menu.classList.contains('open')));
 $$('#menu a').forEach(a=>a.addEventListener('click',()=>toggleMenu(false)));
+const menuFits=()=>menu.scrollHeight<=menu.clientHeight+1;
+menu.addEventListener('wheel',e=>{if(menuFits())e.preventDefault();},{passive:false});
+menu.addEventListener('touchmove',e=>{if(menuFits())e.preventDefault();},{passive:false});
 addEventListener('keydown',e=>{if(e.key==='Escape')toggleMenu(false);});
 
 /* ── SCROLL: progress bar, nav state, timeline fill, project stack ── */
@@ -1669,11 +1678,17 @@ if(finePointer&&!reduceMotion){
   }
   const order=[0,1,2,3,0],colors=['200,255,74','167,139,250','255,255,255'];
   let W=0,H=0,dpr=1,mxn=0,myn=0,smx=0,smy=0;
-  function resize(){dpr=Math.min(devicePixelRatio||1,2);W=cv.width=innerWidth*dpr;H=cv.height=innerHeight*dpr;}
+  let lastW=0,lastH=0;
+  function resize(){
+    /* phones fire resize when the address bar slides; don't rebuild the canvas for that */
+    if(innerWidth===lastW&&Math.abs(innerHeight-lastH)<140)return;
+    lastW=innerWidth;lastH=innerHeight;
+    dpr=Math.min(devicePixelRatio||1,2);W=cv.width=innerWidth*dpr;H=cv.height=innerHeight*dpr;}
   addEventListener('resize',()=>{resize();if(reduceMotion)requestAnimationFrame(draw);});resize();
   addEventListener('pointermove',e=>{mxn=e.clientX/innerWidth-.5;myn=e.clientY/innerHeight-.5;});
   const ease=t=>t*t*(3-2*t);
   function draw(ms){
+    if(!reduceMotion&&menu.classList.contains('open')){requestAnimationFrame(draw);return;}
     const time=ms/1000;
     ctx.clearRect(0,0,W,H);
     smx+=(mxn-smx)*.05;smy+=(myn-smy)*.05;
